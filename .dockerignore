@@ -1,0 +1,12 @@
+node_modules
+.venv
+dist
+.git
+**/__pycache__
+*.pyc
+log
+tests
+docs
+scripts
+README.md
+.env

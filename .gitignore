@@ -1,0 +1,12 @@
+node_modules/
+dist/
+package-lock.json.bak
+__pycache__/
+*.pyc
+.venv/
+.env
+.DS_Store
+
+# hasil user testing: simpan terpisah, jangan di-commit
+log/*.csv
+log/*.sha256
