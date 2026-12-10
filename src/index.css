@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+/* ===== Token desain Secure.me (Design MINIPBL V2) ===== */
+@theme {
+  --color-cream: #fdf6e5;
+  --color-paper: #fdf4ed;
+  --color-sage: #eff3d8;
+  --color-bar: #f1f4df;
+  --color-peach: #fed9b7;
+  --color-peach-soft: #f9d5b8;
+  --color-footer: #efc0a2;
+  --color-terra: #d98f57;
+  --color-terra-dark: #c47a42;
+  --color-brown: #5e3a2b;
+  --color-ink: #161311;
+
+  --font-body: 'Quicksand', system-ui, -apple-system, sans-serif;
+  --font-display: 'Henny Penny', 'Chewy', cursive;
+  --font-slab: 'Zilla Slab', 'Rye', Georgia, serif;
+  --font-serifx: 'Lora', Georgia, serif;
+  --font-mono: 'Space Mono', ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-body);
+    background: var(--color-cream);
+    overflow-x: hidden;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serifx);
+}
+.font-mono-ui {
+  font-family: var(--font-mono);
+}
+.track-wide {
+  letter-spacing: 0.12em;
+}
+.track-wider {
+  letter-spacing: 0.18em;
+}
+
+/* ===== Latar halaman =====
+   Mobile  : cream polkadot + ilustrasi kamar di bawah (latar mobile.png)
+   Desktop : ilustrasi kamar pucat penuh (latar desktop) */
+.page-landing {
+  background-color: #ffffff;
+}
+@media (max-width: 767px) {
+  .page-landing {
+    background-color: var(--color-cream);
+    background-image: radial-gradient(rgba(60, 40, 25, 0.38) 1.6px, transparent 1.9px);
+    background-size: 22px 22px;
+  }
+}
+.bg-scene {
+  background-color: #ffffff;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)),
+    url('./assets/images/design/latar-desktop-2.png');
+  background-size: 100% 100%, 100% auto;
+  background-position: center, center bottom;
+  background-repeat: no-repeat;
+}
+.bg-scene-wide {
+  background-color: #ffffff;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)),
+    url('./assets/images/design/latar-desktop-1.png');
+  background-size: 100% 100%, 100% auto;
+  background-position: center, center bottom;
+  background-repeat: no-repeat;
+}
+@media (max-width: 767px) {
+  .bg-scene,
+  .bg-scene-wide {
+    background-color: var(--color-cream);
+    background-image: url('./assets/images/design/latar-mobile.png'),
+      radial-gradient(rgba(60, 40, 25, 0.38) 1.6px, transparent 1.9px);
+    background-size: 100% auto, 22px 22px;
+    background-position: center bottom, 0 0;
+    background-repeat: no-repeat, repeat;
+  }
+}
+
+/* Latar PNG hasil unduhan: sama dengan latar ponsel di layar apa pun */
+.bg-export-mobile {
+  background-color: var(--color-cream);
+  background-image: url('./assets/images/design/latar-mobile.png'),
+    radial-gradient(rgba(60, 40, 25, 0.38) 1.6px, transparent 1.9px);
+  background-size: 100% auto, 22px 22px;
+  background-position: center bottom, 0 0;
+  background-repeat: no-repeat, repeat;
+}
+
+/* ===== Komponen dasar ===== */
+.ink-box {
+  border: 2px solid var(--color-ink);
+  box-shadow: 0 2px 0 rgba(22, 19, 17, 0.9);
+}
+.press {
+  transition: transform 0.12s ease, background-color 0.15s ease;
+}
+.press:active {
+  transform: scale(0.96);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f4ead6;
+}
+::-webkit-scrollbar-thumb {
+  background: #d9b99a;
+  border-radius: 9999px;
+}
