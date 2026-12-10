@@ -165,4 +165,9 @@ Kenapa relevan: log berisi hasil uji pengguna, jadi izin berkas menjaga confiden
 
 ## Anggota dan peran
 
-Isi sesuai kelompok (nama, NIM, peran: koordinator, data skenario, algoritma, Linux dan pengujian).
+| Nama | NIM | Peran | Tanggung jawab utama |
+| --- | --- | --- | --- |
+| Bunga Tani Ansori Putri | 4332601007 | Ketua dan koordinator (integrator) | Repository, akses anggota, integrasi aplikasi, README, konfigurasi Docker |
+| Aulia Maharani | 4332601014 | Perancang skenario dan UI/UX | Skenario, pembaca skenario, halaman dan komponen antarmuka |
+| Muhammad Sheik Al Malik | 4332601019 | Integrasi Linux dan pengujian | Pencatatan hasil, validasi masukan, skrip Linux, pengujian, halaman hasil |
+| Karla Angela Berantai Zalavika | 4332601020 | Perancang algoritma dan backend | Bobot dan skor, kategori, area terlemah, rekomendasi, pseudocode, flowchart |
