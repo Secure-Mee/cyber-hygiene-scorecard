@@ -1,0 +1,55 @@
+PSEUDOCODE SECURE.ME - CYBER HYGIENE SCORECARD
+(nomor sama dengan komentar/fungsi di kode; flowchart: docs/flowchart.png)
+
+INPUT   : 15 skenario dari data/scenarios.csv; pilihan A/B/C/D tiap skenario
+PROSES  : pilihan -> indikator -> poin -> skor area -> total berbobot -> kategori
+OUTPUT  : skor total, kategori, skor per area, area terlemah, alasan, rekomendasi,
+          satu baris log anonim
+
+ATURAN
+  Indikator -> poin   : SAFE 5, LOW_RISK 4, RISKY 2, HIGH_RISK 0
+  Bobot area (%)      : MFA 25, Password 20, Backup 20, Message Handling 20, Update 15
+  Skor area           : poin area / 15 * 100
+  Total               : jumlah (skor area * bobot / 100), dibulatkan (0.5 ke atas)
+  Kategori            : total >= 80 BAIK; >= 60 CUKUP; >= 40 RENTAN; selain itu BERISIKO TINGGI
+  Area terlemah       : poin area terkecil; bila seri, bobot terbesar; bila semua 15 -> "tidak ada"
+
+ALUR UTAMA (core/ + routes/results.py, atau main.py untuk CLI)
+ 1. skenario <- load_scenarios()                  // baca CSV, validasi 15 skenario
+ 2. TAMPILKAN persetujuan
+    JIKA tidak setuju MAKA selesai
+ 3. kode <- buat_kode_peserta()                   // P01, P02, ... dari log
+ 4. UNTUK setiap skenario
+        TAMPILKAN pertanyaan dan pilihan
+        ULANGI minta pilihan SAMPAI pilihan IN {A,B,C,D}
+        indikator <- indikator pilihan itu
+        poin <- poin[indikator]
+        simpan keputusan
+ 5. UNTUK setiap area
+        poin_area <- jumlah poin keputusan di area itu
+        skor_area <- poin_area / 15 * 100
+ 6. total <- jumlah(skor_area * bobot / 100); total_bulat <- floor(total + 0.5)
+ 7. JIKA total_bulat >= 80 MAKA kategori <- BAIK
+    SELAIN JIKA total_bulat >= 60 MAKA kategori <- CUKUP
+    SELAIN JIKA total_bulat >= 40 MAKA kategori <- RENTAN
+    SELAIN ITU kategori <- BERISIKO TINGGI
+ 8. area_terlemah <- area dengan (poin_area, -bobot) terkecil, atau "tidak ada"
+ 9. rekomendasi <- saran[area_terlemah]
+    alasan <- keputusan di area_terlemah yang belum SAFE
+10. TAMPILKAN hasil, alasan, rekomendasi
+11. TULIS kode, skor, kategori, area terlemah, pilihan ke log/hasil_uji.csv (anonim)
+
+MENU CLI (main.py)
+  ULANGI
+    TAMPILKAN menu: 1 mulai, 2 ringkasan log, 0 keluar
+    MINTA pilihan sampai valid
+    JIKA 1 MAKA alur utama
+    JIKA 2 MAKA ringkasan_log(): jumlah peserta, rata-rata, area terlemah terbanyak,
+                skenario tidak aman, 3 pola kesalahan terbanyak
+  SAMPAI pilih 0
+
+PENJAGA MASUKAN
+  pilihan menu/skenario  : harus IN daftar sah, kalau tidak minta ulang
+  kode peserta           : harus cocok P01-P99 (fullmatch), kalau tidak ditolak
+  berkas skenario        : tidak ada -> FileNotFoundError ditangkap; baris rusak -> dilewati + pesan
+  payload web            : 15 jawaban, ID skenario unik dan dikenal, pilihan A-D, ukuran maks 16 KB
