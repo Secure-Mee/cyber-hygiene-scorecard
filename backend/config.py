@@ -39,6 +39,17 @@ BATAS_BAIK = 80
 BATAS_CUKUP = 60
 BATAS_RENTAN = 40
 
+# [REVISI 3] Area terlemah dengan skor (dibulatkan) minimal ini dianggap hampir sempurna
+BATAS_AREA_HAMPIR_SEMPURNA = 90
+
+# [REVISI 4] Kalimat penutup per kategori skor (batasnya memakai BATAS_BAIK/CUKUP/RENTAN)
+KALIMAT_PENUTUP = {
+    "Baik": "Kebiasaan amanmu keren, pertahankan ya!",
+    "Cukup": "Tetap Semangat Yah!",
+    "Rentan": "Pelan-pelan, mulai dari satu kebiasaan ya!",
+    "Berisiko Tinggi": "Yuk mulai sekarang, amankan MFA dan password dulu!",
+}
+
 # Kode peserta anonim: P01 sampai P99
 KODE_PESERTA_POLA = re.compile(r"P(0[1-9]|[1-9][0-9])")
 KODE_PESERTA_MAKS = 99

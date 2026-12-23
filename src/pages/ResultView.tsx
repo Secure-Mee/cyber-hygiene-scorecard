@@ -117,6 +117,9 @@ export const ResultView: React.FC<ResultViewProps> = ({ result, onBackHome, onOp
 
   const weakest = result.weakestArea;
 
+  // [REVISI 3] Ditentukan backend; frontend hanya menampilkan.
+  const nearPerfect = result.weakestNearPerfect;
+
   return (
     <div className="w-full pb-6 sm:pb-8">
       {/* ===== Area yang diekspor menjadi PNG ===== */}
@@ -173,7 +176,7 @@ export const ResultView: React.FC<ResultViewProps> = ({ result, onBackHome, onOp
                 <TabLabel>Score Akhir</TabLabel>
                 <Card className="-mt-1 flex-1 flex items-center justify-center px-2 py-4 min-h-[110px]">
                   <p className="font-serifx text-ink leading-none whitespace-nowrap">
-                    <span className="text-6xl sm:text-8xl tabular-nums">{result.totalScoreRounded}</span>
+                    <span className={`${result.totalScoreRounded >= 100 ? 'text-5xl sm:text-7xl' : 'text-6xl sm:text-8xl'} tabular-nums`}>{result.totalScoreRounded}</span>{/* [REVISI 2] angka 100 diperkecil agar tidak mepet tepi kartu */}
                     <span className="text-xl sm:text-4xl">/100</span>
                   </p>
                 </Card>
@@ -181,7 +184,8 @@ export const ResultView: React.FC<ResultViewProps> = ({ result, onBackHome, onOp
 
               {/* Area terlemah */}
               <Card className="relative col-span-2 lg:col-span-1 lg:col-start-4 lg:row-start-1 px-4 py-3 sm:px-5 sm:py-4 min-h-[110px] overflow-hidden">
-                <p className="font-body font-medium text-ink text-[12px] sm:text-lg tracking-[0.16em]">Area Terlemah:</p>
+                {/* [REVISI] judul menyesuaikan skor area */}
+                <p className="font-body font-medium text-ink text-[12px] sm:text-lg tracking-[0.16em]">{weakest !== 'tidak ada' && nearPerfect ? 'Area yang masih bisa ditingkatkan:' : 'Area Terlemah:'}{/* [REVISI 2] skor 100 (tidak ada area terlemah) memakai judul awal */}</p>
                 {weakest === 'tidak ada' ? (
                   <p className="mt-2 flex items-start gap-2 font-body font-bold text-ink text-[12px] sm:text-base pr-16 sm:pr-24 leading-snug">
                     <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 text-[#4C7524] shrink-0 mt-0.5" />
@@ -189,7 +193,10 @@ export const ResultView: React.FC<ResultViewProps> = ({ result, onBackHome, onOp
                   </p>
                 ) : (
                   <div className="mt-2 flex flex-wrap items-center gap-2 pr-16 sm:pr-24">
-                    <AlertTriangle className="w-4 h-4 sm:w-5 sm:h-5 text-terra shrink-0" />
+                    {/* [REVISI] ikon centang bila area terlemah hampir sempurna */}
+                    {nearPerfect
+                      ? <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 text-[#4C7524] shrink-0" />
+                      : <AlertTriangle className="w-4 h-4 sm:w-5 sm:h-5 text-terra shrink-0" />}
                     <span className="font-body font-bold text-ink text-sm sm:text-xl tracking-[0.08em]">{weakest}</span>
                     <span className="font-mono-ui text-[11px] sm:text-xs font-bold bg-peach text-brown px-2 py-0.5 rounded-lg border border-[#E9B98A]">
                       Skor: {Math.round(result.scoresPerArea[weakest])}%
@@ -197,7 +204,7 @@ export const ResultView: React.FC<ResultViewProps> = ({ result, onBackHome, onOp
                   </div>
                 )}
                 <img
-                  src={catRere}
+                  src={nearPerfect ? catSaba : catRere /* [REVISI] kucing senang bila area terlemah hampir sempurna */}
                   alt=""
                   aria-hidden="true"
                   className="absolute right-2 bottom-1 w-14 sm:w-24 h-auto select-none"
@@ -217,9 +224,9 @@ export const ResultView: React.FC<ResultViewProps> = ({ result, onBackHome, onOp
             {/* Kutipan */}
             <div className="mt-4 sm:mt-6 mx-auto max-w-[900px] bg-[#FFFBEF]/95 border-2 border-ink rounded-xl px-4 py-3 sm:py-4 text-center font-serifx text-ink text-[13px] sm:text-xl leading-relaxed tracking-[0.12em]">
               <p className="font-body font-medium text-[11px] sm:text-sm tracking-[0.06em] mb-2 text-ink/80">
-                Kategori: {result.category}. {result.feedback}
+                Kategori: {categoryStyle[result.category].label}. {result.feedback}{/* [REVISI] label sama dengan kartu kategori (Baik tampil sebagai Sangat Baik) */}
               </p>
-              <p>Tetap Semangat Yah!</p>
+              <p>{result.closingLine}</p>
               <p>Stay aware, stay secure.</p>
               <p>-cat quotes</p>
             </div>

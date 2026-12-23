@@ -61,6 +61,9 @@ class TestApi(unittest.TestCase):
         self.assertEqual(body["data"]["total_skor_rounded"], 100)
         self.assertEqual(body["data"]["kategori"], "Baik")
         self.assertEqual(len(body["review"]), 15)
+        # [REVISI 3]
+        self.assertEqual(body["data"]["kalimat_penutup"], "Kebiasaan amanmu keren, pertahankan ya!")
+        self.assertIs(body["data"]["area_hampir_sempurna"], True)
         self.assertEqual(len(self.log_path.read_text(encoding="utf-8").strip().splitlines()), 2)
 
     def test_submit_terburuk(self):

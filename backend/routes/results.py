@@ -1,7 +1,13 @@
 from flask import Blueprint, current_app, jsonify, request
 
 from core.decision import process_all_decisions
-from core.feedback import get_recommendation, susun_alasan, susun_review
+from core.feedback import (
+    area_hampir_sempurna,
+    get_recommendation,
+    pilih_kalimat_penutup,
+    susun_alasan,
+    susun_review,
+)
 from core.logger import print_terminal_log, save_assessment_log
 from core.scenario import load_scenarios
 from core.scoring import calculate_scorecard
@@ -36,6 +42,9 @@ def submit_assessment():
     scorecard = calculate_scorecard(decisions)
     scorecard["rekomendasi"] = get_recommendation(scorecard["area_terlemah"])
     scorecard["alasan"] = susun_alasan(scorecard["area_terlemah"], decisions)
+    # [REVISI 3] aturan tampilan hasil ditentukan di backend
+    scorecard["kalimat_penutup"] = pilih_kalimat_penutup(scorecard["total_skor_rounded"])
+    scorecard["area_hampir_sempurna"] = area_hampir_sempurna(scorecard["area_terlemah"], scorecard["skor_area"])
 
     try:
         save_assessment_log(kode, scorecard, decisions)
