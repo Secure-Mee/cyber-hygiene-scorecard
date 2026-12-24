@@ -5,8 +5,8 @@ services:
       dockerfile: Dockerfile.backend
     restart: unless-stopped
     volumes:
-      # hasil uji anonim (hasil_uji.csv) tetap ada walau container dibuat ulang
-      - secureme-log:/app/log
+      # hasil uji anonim (hasil_uji.csv) langsung tersimpan di folder ./log pada host
+      - ./log:/app/log
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/api/health', timeout=3)"]
       interval: 15s
@@ -24,6 +24,3 @@ services:
         condition: service_healthy
     ports:
       - "3000:80"
-
-volumes:
-  secureme-log:
