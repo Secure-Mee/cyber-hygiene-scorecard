@@ -5,7 +5,7 @@ from typing import Any, Dict, List
 from core.banner import tampilkan_banner
 from core.analysis import baca_log, cek_anonim, ringkasan_log
 from core.decision import process_participant_decision
-from core.feedback import get_recommendation, susun_alasan
+from core.feedback import get_recommendation, pilih_kalimat_penutup, susun_alasan
 from core.logger import buat_kode_peserta, print_terminal_log, save_assessment_log
 from core.scenario import load_scenarios
 from core.scoring import calculate_scorecard
@@ -38,6 +38,7 @@ def tampilkan_feedback(scorecard: Dict[str, Any], alasan: List[Dict[str, Any]]) 
     for item in alasan:
         print(f"Alasan     : {item['scenario_id']} dipilih {item['choice']} ({item['indicator']}, {item['points']} poin)")
     print(f"Saran      : {scorecard['rekomendasi']}")
+    print(f"Penutup    : {pilih_kalimat_penutup(scorecard['total_skor_rounded'])}")  # [REVISI 3]
     print("Catatan: skor bukan bukti pasti tingkat keamanan seseorang.")
     print("=" * 60)
 

@@ -85,4 +85,6 @@ export interface ScorecardResult {
   recommendation: string;
   reasons: ReasonItem[];
   review: ReviewItem[];
+  closingLine: string; // [REVISI 3]
+  weakestNearPerfect: boolean; // [REVISI 3]
 }

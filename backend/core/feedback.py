@@ -1,6 +1,14 @@
+import math
 from typing import Any, Dict, List
 
-from config import MAKS_POIN_SKENARIO, RECOMMENDATION_TEMPLATES, REKOMENDASI_SEMPURNA
+from config import (
+    BATAS_AREA_HAMPIR_SEMPURNA,
+    KALIMAT_PENUTUP,
+    MAKS_POIN_SKENARIO,
+    RECOMMENDATION_TEMPLATES,
+    REKOMENDASI_SEMPURNA,
+)
+from core.scoring import tentukan_kategori
 
 
 def get_recommendation(area_terlemah: str) -> str:
@@ -8,6 +16,20 @@ def get_recommendation(area_terlemah: str) -> str:
     if area_terlemah == "tidak ada":
         return REKOMENDASI_SEMPURNA
     return RECOMMENDATION_TEMPLATES[area_terlemah]
+
+
+# [REVISI 4]
+def pilih_kalimat_penutup(total_bulat: int) -> str:
+    """Kalimat penutup mengikuti kategori skor."""
+    return KALIMAT_PENUTUP[tentukan_kategori(total_bulat)[0]]
+
+
+# [REVISI 3]
+def area_hampir_sempurna(area_terlemah: str, skor_area: Dict[str, float]) -> bool:
+    """True bila skor area terlemah (dibulatkan) sudah mencapai batas, atau tidak ada area terlemah."""
+    if area_terlemah == "tidak ada":
+        return True
+    return math.floor(skor_area[area_terlemah] + 0.5) >= BATAS_AREA_HAMPIR_SEMPURNA
 
 
 def susun_alasan(area_terlemah: str, decisions: List[Dict[str, Any]]) -> List[Dict[str, Any]]:

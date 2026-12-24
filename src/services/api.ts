@@ -37,6 +37,8 @@ interface SubmitResponse extends ApiResponse {
     area_terlemah: AreaType | 'tidak ada';
     rekomendasi: string;
     alasan: { scenario_id: string; choice: OptionLabel; indicator: IndicatorType; points: number }[];
+    kalimat_penutup: string; // [REVISI 3]
+    area_hampir_sempurna: boolean; // [REVISI 3]
   };
   review: {
     scenario_id: string;
@@ -110,6 +112,8 @@ export async function submitAssessment(
     feedback: data.umpan_balik,
     weakestArea: data.area_terlemah,
     recommendation: data.rekomendasi,
+    closingLine: data.kalimat_penutup, // [REVISI 3]
+    weakestNearPerfect: data.area_hampir_sempurna, // [REVISI 3]
     reasons: data.alasan.map((r) => ({
       scenarioId: r.scenario_id,
       choice: r.choice,
