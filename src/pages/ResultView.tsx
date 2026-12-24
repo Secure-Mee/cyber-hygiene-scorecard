@@ -5,7 +5,7 @@ import { toPng } from 'html-to-image';
 import confetti from 'canvas-confetti';
 import { BookOpen, CheckCircle2, AlertTriangle, ArrowRight } from 'lucide-react';
 import signCatCheck from '../assets/images/design/sign-cat-check.png';
-import catSaba from '../assets/images/design/kategori-sangat-baik.png';
+import catBaba from '../assets/images/design/kategori-sangat-baik.png';
 import catCuko from '../assets/images/design/kategori-cukup.png';
 import catRere from '../assets/images/design/kategori-rentan.png';
 import catBegi from '../assets/images/design/kategori-berisiko-tinggi.png';
@@ -19,7 +19,7 @@ interface ResultViewProps {
 
 // Karakter + label sesuai desain; kategori dari backend tidak diubah.
 const categoryStyle: Record<ScoreCategory, { code: string; label: string; img: string; bg: string }> = {
-  Baik: { code: 'SABA', label: 'Sangat Baik', img: catSaba, bg: 'bg-[#A1D5FC]' },
+  Baik: { code: 'BABA', label: 'Baik', img: catBaba, bg: 'bg-[#A1D5FC]' },
   Cukup: { code: 'CUKO', label: 'Cukup', img: catCuko, bg: 'bg-[#FED3A7]' },
   Rentan: { code: 'RERE', label: 'Rentan', img: catRere, bg: 'bg-[#FEDDD6]' },
   'Berisiko Tinggi': { code: 'BEGI', label: 'Berisiko Tinggi', img: catBegi, bg: 'bg-[#C1D1A7]' },
@@ -204,7 +204,7 @@ export const ResultView: React.FC<ResultViewProps> = ({ result, onBackHome, onOp
                   </div>
                 )}
                 <img
-                  src={nearPerfect ? catSaba : catRere /* [REVISI] kucing senang bila area terlemah hampir sempurna */}
+                  src={nearPerfect ? catBaba : catRere /* [REVISI] kucing senang bila area terlemah hampir sempurna */}
                   alt=""
                   aria-hidden="true"
                   className="absolute right-2 bottom-1 w-14 sm:w-24 h-auto select-none"
@@ -224,7 +224,7 @@ export const ResultView: React.FC<ResultViewProps> = ({ result, onBackHome, onOp
             {/* Kutipan */}
             <div className="mt-4 sm:mt-6 mx-auto max-w-[900px] bg-[#FFFBEF]/95 border-2 border-ink rounded-xl px-4 py-3 sm:py-4 text-center font-serifx text-ink text-[13px] sm:text-xl leading-relaxed tracking-[0.12em]">
               <p className="font-body font-medium text-[11px] sm:text-sm tracking-[0.06em] mb-2 text-ink/80">
-                Kategori: {categoryStyle[result.category].label}. {result.feedback}{/* [REVISI] label sama dengan kartu kategori (Baik tampil sebagai Sangat Baik) */}
+                Kategori: {categoryStyle[result.category].label}. {result.feedback}{/* [REVISI] label sama dengan kartu kategori */}
               </p>
               <p>{result.closingLine}</p>
               <p>Stay aware, stay secure.</p>
