@@ -2,7 +2,7 @@ import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import heroDesktop from '../assets/images/design/latar-desktop-2.png';
 import heroRoom from '../assets/images/design/landing-hero-room.png';
-import catSabaImg from '../assets/images/design/kategori-sangat-baik.png';
+import catBabaImg from '../assets/images/design/kategori-sangat-baik.png';
 import catCukoImg from '../assets/images/design/kategori-cukup.png';
 import catRereImg from '../assets/images/design/kategori-rentan.png';
 import catBegiImg from '../assets/images/design/kategori-berisiko-tinggi.png';
@@ -28,7 +28,7 @@ const weights = [
 ];
 
 const characters = [
-  { code: 'SABA', img: catSabaImg, bg: 'bg-[#A1D5FC]', alt: 'Kucing profesor (kategori Baik)' },
+  { code: 'BABA', img: catBabaImg, bg: 'bg-[#A1D5FC]', alt: 'Kucing profesor (kategori Baik)' },
   { code: 'CUKO', img: catCukoImg, bg: 'bg-[#FED3A7]', alt: 'Kucing berjas dengan laptop (kategori Cukup)' },
   { code: 'RERE', img: catRereImg, bg: 'bg-[#FEDDD6]', alt: 'Kucing lesu dengan laptop (kategori Rentan)' },
   { code: 'BEGI', img: catBegiImg, bg: 'bg-[#C1D1A7]', alt: 'Kucing menangis membawa ransel (kategori Berisiko Tinggi)' },
@@ -118,7 +118,7 @@ export const LandingView: React.FC<LandingViewProps> = ({ onStartAssessment }) =
             <React.Fragment key={ci}>
               {ci === 1 && (
                 <img
-                  src={catSabaImg}
+                  src={catBabaImg}
                   alt="Kucing profesor menunjuk papan"
                   className="w-32 sm:w-44 lg:w-56 h-auto mx-auto select-none order-none"
                   draggable={false}
