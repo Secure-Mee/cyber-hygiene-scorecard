@@ -8,18 +8,35 @@ import helpers  # noqa: F401
 from app import create_app
 from core import logger
 from core.scenario import load_scenarios
-
+from routes import results
+from routes import assessment
 
 class TestApi(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.log_path = Path(self.tmp.name) / "hasil.csv"
+
         patcher = mock.patch.object(logger, "LOG_CSV_PATH", self.log_path)
         patcher.start()
         self.addCleanup(patcher.stop)
         self.addCleanup(self.tmp.cleanup)
+
         logger._kode_terakhir = 0
         self.client = create_app().test_client()
+        patcher_participant = mock.patch.object(
+            assessment,
+            "buat_kode_peserta_website",
+            side_effect=["P01", "P02"]
+        )
+        self.mock_participant = patcher_participant.start()
+        self.addCleanup(patcher_participant.stop)
+
+        patcher_db = mock.patch.object(
+            results, "save_assessment_to_supabase"
+        )
+        self.mock_save = patcher_db.start()
+        self.addCleanup(patcher_db.stop)
+
         self.scenarios = load_scenarios()
 
     def jawaban(self, pilihan="SAFE"):
@@ -64,7 +81,7 @@ class TestApi(unittest.TestCase):
         # [REVISI 3]
         self.assertEqual(body["data"]["kalimat_penutup"], "Kebiasaan amanmu keren, pertahankan ya!")
         self.assertIs(body["data"]["area_hampir_sempurna"], True)
-        self.assertEqual(len(self.log_path.read_text(encoding="utf-8").strip().splitlines()), 2)
+        self.mock_save.assert_called_once()
 
     def test_submit_terburuk(self):
         body = self.kirim({"participant_code": "P02", "answers": self.jawaban("A")}).get_json()
@@ -80,12 +97,14 @@ class TestApi(unittest.TestCase):
             {"participant_code": "P01"},
             [],
         ]
+
         for payload in buruk:
             res = self.kirim(payload)
             self.assertEqual(res.status_code, 400, str(payload)[:60])
             self.assertNotIn("Traceback", res.get_data(as_text=True))
-        self.assertFalse(self.log_path.exists())
 
+        self.mock_save.assert_not_called()
+        self.assertFalse(self.log_path.exists())
     def test_bukan_json(self):
         res = self.client.post("/api/submit", data="bukan json", content_type="text/plain")
         self.assertEqual(res.status_code, 400)
