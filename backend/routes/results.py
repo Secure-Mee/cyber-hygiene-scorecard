@@ -8,7 +8,8 @@ from core.feedback import (
     susun_alasan,
     susun_review,
 )
-from core.logger import print_terminal_log, save_assessment_log
+from core.logger import print_terminal_log
+from core.web_logger import save_assessment_to_supabase
 from core.scenario import load_scenarios
 from core.scoring import calculate_scorecard
 from utils.validators import validate_submission_payload
@@ -47,10 +48,16 @@ def submit_assessment():
     scorecard["area_hampir_sempurna"] = area_hampir_sempurna(scorecard["area_terlemah"], scorecard["skor_area"])
 
     try:
-        save_assessment_log(kode, scorecard, decisions)
-    except OSError as err:
-        # Hasil tetap ditampilkan ke peserta; pemilik melihat masalah ini di terminal server
-        current_app.logger.error("Gagal menulis log: %s", err)
+        save_assessment_to_supabase(kode, scorecard, decisions)
+    except Exception:
+        current_app.logger.exception(
+            "Gagal menyimpan hasil assessment ke Supabase"
+        )
+        return jsonify({
+            "status": "error",
+            "message": "Hasil assessment gagal disimpan."
+        }), 500
+
     print_terminal_log(kode, scorecard, decisions)
 
     return jsonify({
