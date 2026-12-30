@@ -15,6 +15,7 @@ KOLOM_LOG = [
 ]
 
 _kunci = threading.Lock()
+_kode_terbit = set()  # diterbitkan server dan belum dipakai
 _kode_terakhir = 0  # nomor kode terakhir yang dibagikan selama server berjalan
 
 
@@ -41,7 +42,17 @@ def buat_kode_peserta(csv_path: Optional[Path] = None) -> str:
         if terakhir >= KODE_PESERTA_MAKS:
             raise ValueError("Kode peserta P01-P99 sudah habis")
         _kode_terakhir = terakhir + 1
+        _kode_terbit.add(f"P{_kode_terakhir:02d}")
         return f"P{_kode_terakhir:02d}"
+
+
+def pakai_kode(kode: str) -> bool:
+    """True jika kode diterbitkan server dan belum dipakai; kode langsung hangus."""
+    with _kunci:
+        if kode not in _kode_terbit:
+            return False
+        _kode_terbit.remove(kode)
+        return True
 
 
 def save_assessment_log(

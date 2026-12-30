@@ -8,7 +8,7 @@ from core.feedback import (
     susun_alasan,
     susun_review,
 )
-from core.logger import print_terminal_log, save_assessment_log
+from core.logger import pakai_kode, print_terminal_log, save_assessment_log
 from core.scenario import load_scenarios
 from core.scoring import calculate_scorecard
 from utils.validators import validate_submission_payload
@@ -38,6 +38,9 @@ def submit_assessment():
         decisions = process_all_decisions(scenarios, payload["answers"])
     except ValueError as err:
         return jsonify({"status": "fail", "message": str(err)}), 400
+
+    if not pakai_kode(kode):
+        return jsonify({"status": "fail", "message": "Kode peserta tidak berlaku. Muat ulang halaman."}), 403
 
     scorecard = calculate_scorecard(decisions)
     scorecard["rekomendasi"] = get_recommendation(scorecard["area_terlemah"])

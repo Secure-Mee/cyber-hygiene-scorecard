@@ -19,6 +19,7 @@ class TestApi(unittest.TestCase):
         self.addCleanup(patcher.stop)
         self.addCleanup(self.tmp.cleanup)
         logger._kode_terakhir = 0
+        logger._kode_terbit.clear()
         self.client = create_app().test_client()
         self.scenarios = load_scenarios()
 
@@ -55,7 +56,7 @@ class TestApi(unittest.TestCase):
         self.assertEqual((a, b), ("P01", "P02"))
 
     def test_submit_normal(self):
-        res = self.kirim({"participant_code": "P01", "answers": self.jawaban()})
+        res = self.kirim({"participant_code": self.ambil_kode(), "answers": self.jawaban()})
         self.assertEqual(res.status_code, 200)
         body = res.get_json()
         self.assertEqual(body["data"]["total_skor_rounded"], 100)
@@ -67,7 +68,7 @@ class TestApi(unittest.TestCase):
         self.assertEqual(len(self.log_path.read_text(encoding="utf-8").strip().splitlines()), 2)
 
     def test_submit_terburuk(self):
-        body = self.kirim({"participant_code": "P02", "answers": self.jawaban("A")}).get_json()
+        body = self.kirim({"participant_code": self.ambil_kode(), "answers": self.jawaban("A")}).get_json()
         self.assertEqual(body["data"]["kategori"], "Berisiko Tinggi")
         self.assertTrue(body["data"]["alasan"])
 
@@ -85,6 +86,19 @@ class TestApi(unittest.TestCase):
             self.assertEqual(res.status_code, 400, str(payload)[:60])
             self.assertNotIn("Traceback", res.get_data(as_text=True))
         self.assertFalse(self.log_path.exists())
+
+    def ambil_kode(self):
+        return self.client.post("/api/participant").get_json()["participant_code"]
+
+    def test_kode_tidak_diterbitkan_ditolak(self):
+        res = self.kirim({"participant_code": "P99", "answers": self.jawaban()})
+        self.assertEqual(res.status_code, 403)
+        self.assertFalse(self.log_path.exists())
+
+    def test_kode_hanya_sekali_pakai(self):
+        payload = {"participant_code": self.ambil_kode(), "answers": self.jawaban()}
+        self.assertEqual(self.kirim(payload).status_code, 200)
+        self.assertEqual(self.kirim(payload).status_code, 403)
 
     def test_bukan_json(self):
         res = self.client.post("/api/submit", data="bukan json", content_type="text/plain")
