@@ -64,7 +64,7 @@ def save_assessment_log(
     """
     Menambah satu baris anonim ke log CSV (log/hasil_uji.csv).
     Hanya kode P01-P99, skor, dan pilihan A-D yang disimpan, tanpa nama atau NIM.
-    File baru dibuat dengan izin 640 (pemilik baca-tulis, grup baca, lainnya tidak).
+    File baru dibuat dengan izin 660 (pemilik dan group baca-tulis, lainnya tidak).
     """
     if not kode_valid(participant_code):
         raise ValueError("Kode peserta tidak valid")
@@ -96,7 +96,7 @@ def save_assessment_log(
             writer.writerow(baris)
         if baru:
             try:
-                os.chmod(path, 0o640)
+                os.chmod(path, 0o660)
             except OSError:
                 pass  # sistem berkas tanpa izin Unix
     return str(path)

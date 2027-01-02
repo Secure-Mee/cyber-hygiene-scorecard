@@ -1,5 +1,7 @@
 services:
   backend:
+    group_add:
+      - "10001"
     build:
       context: .
       dockerfile: Dockerfile.backend
