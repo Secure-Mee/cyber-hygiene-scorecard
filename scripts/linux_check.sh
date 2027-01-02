@@ -11,7 +11,7 @@ fi
 
 echo "== 1. User dan izin berkas (confidentiality) =="
 id -un
-chmod 640 "$LOG"            # pemilik baca-tulis, grup baca, lainnya tidak punya akses
+chmod 660 "$LOG"            # pemilik dan grup baca-tulis, lainnya tidak punya akses
 ls -l "$LOG"
 
 echo

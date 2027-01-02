@@ -33,13 +33,13 @@ class TestLogging(unittest.TestCase):
             self.assertEqual(rows[1][1], "P07")
             self.assertEqual(rows[1][-1], "P01:D;P02:C")
 
-    def test_izin_640(self):
+    def test_izin_660(self):
         if os.name != "posix":
             self.skipTest("izin Unix")
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "hasil.csv"
             save_assessment_log("P01", SCORECARD, DECISIONS, csv_path=path)
-            self.assertEqual(stat.S_IMODE(path.stat().st_mode), 0o640)
+            self.assertEqual(stat.S_IMODE(path.stat().st_mode), 0o660)
 
     def test_kode_bukan_pseudonim_ditolak(self):
         with tempfile.TemporaryDirectory() as tmp:
